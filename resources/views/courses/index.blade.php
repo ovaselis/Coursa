@@ -6,16 +6,7 @@
 
     <div class="items-center justify-between w-full mb-4">
 
-        <h1 class="text-3xl font-bold text-teal-950 mb-4"> Courses </h1>
-        {{-- Opens new course creation --}}
-        <a
-            href="{{ route('courses.create') }}"
-            class="mt-3 text-sm font-medium text-teal-950
-                   border border-teal-950 px-4 py-2 rounded-lg
-                   hover:bg-teal-950 hover:text-white transition"
-        >
-            + Add course
-        </a>
+        <h1 class="text-3xl font-bold text-teal-950 mb-4"> Courses </h1>    
 
     </div>
     {{-- grid for courses --}}
@@ -31,7 +22,14 @@
                 </div>
             </a>
         @endforeach
-
+        {{-- Opens new course creation --}}
+        <a
+            href="{{ route('courses.create') }}"
+            class="min-h-40 bg-white/40 border-2 border-dashed border-gray-300 rounded-2xl flex items-center 
+            justify-center text-gray-400 hover:bg-white hover:border-gray-400 hover:text-teal-950 transition hover:shadow-md"
+        >
+            <i data-lucide="plus" class="w-12 h-12"></i>
+        </a>
         
     </div>
 </div>

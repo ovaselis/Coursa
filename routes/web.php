@@ -4,10 +4,10 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LectureController;
 use App\Http\Controllers\NoteController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\CalendarEventController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FlashcardController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\DashboardController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -19,15 +19,18 @@ Route::get('/', function () {
 
 //dashboard
 
-Route::get('/dashboard', function () {
-    return view('index');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    //courses
     Route::resource('courses', CourseController::class);
+    //lectures
     Route::resource('courses.lectures', LectureController::class);
+    //notes
     Route::resource('courses.lectures.notes', NoteController::class);
-    Route::resource('courses.calendar-events', CalendarEventController::class);
 
     //calendar events
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
@@ -35,7 +38,7 @@ Route::middleware('auth')->group(function () {
     ->name('calendar.events.store');
     Route::put('/calendar/events/{type}/{id}', [CalendarController::class, 'updateEvent'])
     ->name('calendar.events.update');
-    Route::put('/calendar/events/{type}/{id}', [CalendarController::class, 'destroyEvent'])
+    Route::delete('/calendar/events/{type}/{id}', [CalendarController::class, 'destroyEvent'])
     ->name('calendar.events.destroy');
 
     //tasks

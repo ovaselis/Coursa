@@ -11,31 +11,39 @@
     <div class="my-4 bg-white border border-gray-200 text-teal-950 rounded-2xl p-6">
         <div class="flex items-center justify-between">
             <h1 class="text-3xl font-bold">{{ $course->name }}</h1>
-            {{-- course edit page --}}
-            <a href="{{ route('courses.edit', $course) }}" 
-                class="text-teal-950 hover:text-teal-800 transition"
-                           title="Edit course">
-                <i data-lucide="pencil" class="w-4 h-4"></i> {{-- edit button symbol --}}
-            </a>
-        </div>     
-      
+            <div class="flex items-center gap-4">
+                {{-- Opens official course site --}}
+                @if($course->official_url)
+                    <a href="{{ $course->official_url }}" target="_blank" 
+                        class="text-teal-950 hover:text-teal-800 transition">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                @endif
+
+                {{-- course edit page --}}
+                <a href="{{ route('courses.edit', $course) }}" 
+                    class="text-teal-950 hover:text-teal-800 transition"
+                            title="Edit course">
+                    <i data-lucide="pencil" class="w-4 h-4"></i> {{-- edit button symbol --}}
+                </a>
+            </div>
+        </div>
+
+        {{-- Displays course lecturer --}}
         @if($course->lecturer)
-            <p>Lecturer: {{ $course->lecturer }}</p>
-        @endif
-       
-
-        @if($course->official_url)
-            <div>
-
-                <a href="{{ $course->official_url }}" class="text-sm text-teal-950 hover:text-teal-800">Link to Course</a>
-
+            <div class="flex items-center gap-2 text-gray-500 mt-3">
+                <i data-lucide="user-round" class="w-4 h-4"></i>
+                <p>{{ $course->lecturer }}</p>
             </div>
         @endif
+       
+        
+        
 
+        {{-- Displays course information --}}
         @if($course->info)
-            <div>
-                <p class="text-sm text-gray-500">Information:</p>
-                <p>{{ $course->info }}</p>
+            <div class="mt-5 pt-4 border-t border-gray-200">
+                <p class="text-sm text-gray-600">{{ $course->info }}</p>
             </div>      
         @endif
 
@@ -48,9 +56,9 @@
                 <div class="mb-4">
                     <div class="flex items-start justify-between"> 
                         {{-- Opens selected lecture --}}
-                        <a href="{{ route('courses.lectures.show', [$course, $lecture]) }}">
-                            <h2 class="text-2xl font-semibold text-teal-950">{{ $lecture->title }}</h2>
-                        </a>
+                        
+                        <h2 class="text-2xl font-semibold text-teal-950">{{ $lecture->title }}</h2>
+                        
                         {{-- Opens selected lecture edit --}}
                         <a href="{{ route('courses.lectures.edit', [$course, $lecture]) }}"
                             class="text-teal-950 hover:text-teal-800 transition" title="Edit lecture">
@@ -60,7 +68,7 @@
                     <div>
                         @if($lecture->date)
                             <p class="text-sm text-gray-500 mt-1">
-                                {{ $lecture->date }}
+                                {{ \Carbon\Carbon::parse($lecture->date)->format('j F') }}
                             </p>
                         @endif
 
